@@ -1,4 +1,5 @@
 import os
+import sys
 import gym
 import json
 import hydra
@@ -10,12 +11,26 @@ import logging
 import warnings
 import numpy as np
 import submitit
+import time
 from itertools import product
 from pathlib import Path
 from einops import rearrange
 from omegaconf import OmegaConf, open_dict
 
 from env.venv import SubprocVectorEnv
+
+
+# #region agent log
+_DLOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug-segfault-638b1b.log")
+def _dlog(hid, loc, msg, data=None):
+    try:
+        with open(_DLOG_PATH, "a") as f:
+            f.write(json.dumps({"hypothesisId": hid, "location": loc, "message": msg, "data": data or {}, "timestamp": int(time.time() * 1000)}) + "\n")
+            f.flush()
+    except Exception as e:
+        import sys
+        print(f"[_dlog FAIL] {e}", file=sys.stderr)
+# #endregion
 from custom_resolvers import replace_slash
 from preprocessor import Preprocessor
 from planning.evaluator import PlanEvaluator
@@ -219,6 +234,7 @@ class PlanWorkspace:
         self.dump_targets()
 
     def prepare_targets(self):
+        _dlog("H3", "plan.py:prepare_targets", "prepare_targets start", {"goal_source": self.goal_source})
         states = []
         actions = []
         observations = []
@@ -228,16 +244,18 @@ class PlanWorkspace:
             observations, states, actions, env_info = (
                 self.sample_traj_segment_from_dset(traj_len=2)
             )
+            _dlog("H3", "plan.py:prepare_targets", "before env.update_env", {})
             self.env.update_env(env_info)
-
-            # sample random states
+            _dlog("H3", "plan.py:prepare_targets", "before sample_random_init_goal_states", {})
             rand_init_state, rand_goal_state = self.env.sample_random_init_goal_states(
                 self.eval_seed
             )
             if self.env_name == "deformable_env": # take rand init state from dset for deformable envs
                 rand_init_state = np.array([x[0] for x in states])
 
+            _dlog("H3", "plan.py:prepare_targets", "before env.prepare init", {})
             obs_0, state_0 = self.env.prepare(self.eval_seed, rand_init_state)
+            _dlog("H3", "plan.py:prepare_targets", "before env.prepare goal", {})
             obs_g, state_g = self.env.prepare(self.eval_seed, rand_goal_state)
 
             # add dim for t
@@ -255,7 +273,9 @@ class PlanWorkspace:
             observations, states, actions, env_info = (
                 self.sample_traj_segment_from_dset(traj_len=self.frameskip * self.goal_H + 1)
             )
+            _dlog("H3", "plan.py:prepare_targets", "before env.update_env dset", {})
             self.env.update_env(env_info)
+            _dlog("H3", "plan.py:prepare_targets", "before env.rollout", {})
 
             # get states from val trajs
             init_state = [x[0] for x in states]
@@ -266,6 +286,7 @@ class PlanWorkspace:
             wm_actions = rearrange(actions, "b (t f) d -> b t (f d)", f=self.frameskip)
             exec_actions = self.data_preprocessor.denormalize_actions(actions)
             # replay actions in env to get gt obses
+            _dlog("H3", "plan.py:prepare_targets", "calling env.rollout", {})
             rollout_obses, rollout_states = self.env.rollout(
                 self.eval_seed, init_state, exec_actions.numpy()
             )
@@ -354,7 +375,11 @@ class PlanWorkspace:
             actions=actions_init,
         )
         logs, successes, _, _ = self.evaluator.eval_actions(
-            actions.detach(), action_len, save_video=True, filename="output_final"
+            actions.detach(),
+            action_len,
+            save_video=True,
+            filename="output_final",
+            learning_enabled=False,
         )
         logs = {f"final_eval/{k}": v for k, v in logs.items()}
         self.wandb_run.log(logs)
@@ -372,8 +397,11 @@ class PlanWorkspace:
 
 
 def load_ckpt(snapshot_path, device):
+    load_kwargs = {"map_location": device}
+    if tuple(int(x) for x in torch.__version__.split(".")[:2]) >= (2, 0):
+        load_kwargs["weights_only"] = False
     with snapshot_path.open("rb") as f:
-        payload = torch.load(f, map_location=device, weights_only=False)
+        payload = torch.load(f, **load_kwargs)
     loaded_keys = []
     result = {}
     for k, v in payload.items():
@@ -453,22 +481,49 @@ class DummyWandbRun:
 
 
 def planning_main(cfg_dict):
+    _dlog("H0", "plan.py:planning_main", "planning_main ENTRY", {})
     output_dir = cfg_dict["saved_folder"]
-    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    _dlog("H4a", "plan.py:device", "before torch.device", {})
+    def _safe_cuda_available():
+        if os.environ.get("SPREAD_FORCE_CPU"):
+            return False
+        import subprocess
+        try:
+            r = subprocess.run(
+                [sys.executable, "-c", "import torch; exit(0 if torch.cuda.is_available() else 1)"],
+                capture_output=True, timeout=10, env={**os.environ}
+            )
+            return r.returncode == 0
+        except Exception:
+            return False
+    cuda_ok = _safe_cuda_available()
+    if not cuda_ok:
+        os.environ["SPREAD_FORCE_CPU"] = "1"
+    device = torch.device("cuda:0" if cuda_ok else "cpu")
+    _dlog("H4a", "plan.py:device", "after torch.device", {"device": str(device)})
     if cfg_dict["wandb_logging"]:
+        _dlog("H4c", "plan.py:wandb", "before wandb.init", {})
         wandb_run = wandb.init(
             project=f"plan_{cfg_dict['planner']['name']}", config=cfg_dict
         )
         wandb.run.name = "{}".format(output_dir.split("plan_outputs/")[-1])
+        _dlog("H4c", "plan.py:wandb", "after wandb.init", {})
     else:
         wandb_run = None
 
     ckpt_base_path = cfg_dict["ckpt_base_path"]
     model_path = f"{ckpt_base_path}/outputs/{cfg_dict['model_name']}/"
+    _dlog("H4b", "plan.py:model_cfg", "before OmegaConf.load", {})
     with open(os.path.join(model_path, "hydra.yaml"), "r") as f:
         model_cfg = OmegaConf.load(f)
-
+    _dlog("H4b", "plan.py:model_cfg", "after OmegaConf.load", {})
     seed(cfg_dict["seed"])
+    if model_cfg.env.name in ("wall", "deformable_env") and "dataset" in model_cfg.env:
+        data_path = str(model_cfg.env.dataset.get("data_path", ""))
+        if not os.path.exists(data_path):
+            data_subdir = "deformable" if model_cfg.env.name == "deformable_env" else "wall_single"
+            model_cfg.env.dataset.data_path = os.path.join(ckpt_base_path, "data", data_subdir)
+    _dlog("H4", "plan.py:dataset", "before dataset load", {})
     _, dset = hydra.utils.call(
         model_cfg.env.dataset,
         num_hist=model_cfg.num_hist,
@@ -476,39 +531,62 @@ def planning_main(cfg_dict):
         frameskip=model_cfg.frameskip,
     )
     dset = dset["valid"]
+    _dlog("H4", "plan.py:dataset", "after dataset load", {})
 
     num_action_repeat = model_cfg.num_action_repeat
     model_ckpt = (
         Path(model_path) / "checkpoints" / f"model_{cfg_dict['model_epoch']}.pth"
     )
+    _dlog("H4", "plan.py:load_model", "before load_model", {})
     model = load_model(model_ckpt, model_cfg, num_action_repeat, device=device)
+    _dlog("H4", "plan.py:load_model", "after load_model", {})
 
     env_config = {}
     if "environment" in cfg_dict:
         env_config = cfg_dict["environment"]
         print(f"Environment config: {env_config}")
 
+    # Merge env kwargs once to avoid duplicate-key errors in gym.make(**kwargs)
+    # Priority (low -> high):
+    # 1) model checkpoint env kwargs
+    # 2) runtime selected env config (conf/env/*.yaml)
+    # 3) explicit environment overrides from CLI (+environment.*)
+    env_make_kwargs = dict(model_cfg.env.kwargs)
+    runtime_env_kwargs = (
+        cfg_dict.get("env", {}).get("kwargs", {})
+        if isinstance(cfg_dict.get("env", {}), dict)
+        else {}
+    )
+    if runtime_env_kwargs:
+        env_make_kwargs.update(runtime_env_kwargs)
+    env_make_kwargs.update(env_config)
+    if model_cfg.env.name == "deformable_env":
+        print(f"[plan.py] final deformable_env kwargs: {env_make_kwargs}")
+
     # use dummy vector env for wall and deformable envs
     if model_cfg.env.name == "wall" or model_cfg.env.name == "deformable_env":
         from env.serial_vector_env import SerialVectorEnv
-        env = SerialVectorEnv(
-            [
-                gym.make(
-                    model_cfg.env.name, *model_cfg.env.args, **model_cfg.env.kwargs
-                )
-                for _ in range(cfg_dict["n_evals"])
-            ]
-        )
+        _dlog("H1", "plan.py:env", "before gym.make loop", {"n_evals": cfg_dict["n_evals"]})
+        envs_list = []
+        for i in range(cfg_dict["n_evals"]):
+            _dlog("H2", "plan.py:env", f"before gym.make env {i}", {"idx": i})
+            envs_list.append(gym.make(
+                model_cfg.env.name, *model_cfg.env.args, **env_make_kwargs
+            ))
+            _dlog("H2", "plan.py:env", f"after gym.make env {i}", {"idx": i})
+        _dlog("H1", "plan.py:env", "after all gym.make", {})
+        env = SerialVectorEnv(envs_list)
     else:
         env = SubprocVectorEnv(
             [
                 lambda: gym.make(
-                    model_cfg.env.name, *model_cfg.env.args, **model_cfg.env.kwargs, **env_config
+                    model_cfg.env.name, *model_cfg.env.args, **env_make_kwargs
                 )
                 for _ in range(cfg_dict["n_evals"])
             ]
         )
 
+    _dlog("H3", "plan.py:workspace", "before PlanWorkspace", {})
     plan_workspace = PlanWorkspace(
         cfg_dict=cfg_dict,
         wm=model,
@@ -525,11 +603,12 @@ def planning_main(cfg_dict):
 
 @hydra.main(config_path="conf", config_name="plan")
 def main(cfg: OmegaConf):
+    _dlog("H0", "plan.py:main", "main ENTRY", {})
     with open_dict(cfg):
         cfg["saved_folder"] = os.getcwd()
         log.info(f"Planning result saved dir: {cfg['saved_folder']}")
     cfg_dict = cfg_to_dict(cfg)
-    cfg_dict["wandb_logging"] = True
+    cfg_dict["wandb_logging"] = os.environ.get("WANDB_MODE", "").lower() != "disabled"
     planning_main(cfg_dict)
 
 

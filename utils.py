@@ -123,12 +123,14 @@ def cfg_to_dict(cfg):
 def reduce_dict(f: Callable, d: Dict):
     return {k: reduce_dict(f, v) if isinstance(v, dict) else f(v) for k, v in d.items()}
 
-def seed(seed):
-    random.seed(seed)
-    torch.manual_seed(seed)
-    np.random.seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
+def seed(seed_val, use_cuda=None):
+    random.seed(seed_val)
+    torch.manual_seed(seed_val)
+    np.random.seed(seed_val)
+    if use_cuda is None:
+        use_cuda = os.environ.get("SPREAD_FORCE_CPU") != "1"
+    if use_cuda and torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed_val)
 
 
 def pil_loader(path):

@@ -1,0 +1,836 @@
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772013582494}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772013582495}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772013582495}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772013582884}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772013582884}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772013589423}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772013589423}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772013589432}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772013589432}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772013658404}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772013658405}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772013658405}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772013658800}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772013658800}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772013666142}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772013666142}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772013666150}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772013666151}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772013669845}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772013669845}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772013698653}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772013698654}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772013698654}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772013699036}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772013699036}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772013705979}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772013705979}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772013705988}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772013705990}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772013709782}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772013709782}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772014174208}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772014174209}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772014174209}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772014175198}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772014175198}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772014182310}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772014182310}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772014182318}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772014182319}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772014187136}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772014187136}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772014243693}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772014243694}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772014243694}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772014244708}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772014244708}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772014253719}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772014253719}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772014253727}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772014253728}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772014257231}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772014257231}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772014267465}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772014267466}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772014267466}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772014293601}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772014293602}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772014293602}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772014294678}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772014294678}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772014310094}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772014310094}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772014310094}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772014311079}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772014311079}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772014317323}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772014317324}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772014317332}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772014317333}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772014320977}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772014320977}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772014322090}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772014322090}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772014322090}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772014992174}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772014992175}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772014992175}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772014993181}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772014993181}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772015001023}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772015001023}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772015001032}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772015001033}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772015004905}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772015004905}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772015005421}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772015005422}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772015005422}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772018074100}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772018074101}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772018074101}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772018075163}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772018075163}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772018082204}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772018082204}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772018107246}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772018107247}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772018107247}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cpu"}, "timestamp": 1772018108292}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772018108292}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772018114906}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772018114906}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772018114916}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772018114917}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772018118627}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772018118628}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772018119123}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772018119123}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772018119123}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772019973988}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772019973989}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772019973989}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772019975294}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772019975294}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772019982631}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772019982631}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772019982646}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772019982673}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772019986423}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772019986423}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772019987224}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772019987225}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772019987225}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772020140427}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772020140428}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772020140428}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772020141718}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772020141718}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772020149673}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772020149673}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772020149682}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772020149699}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772020152844}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772020152845}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772020153552}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772020153553}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772020153553}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772020856826}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772020856826}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772020856826}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772020857912}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772020857912}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772020864507}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772020864507}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772020864517}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772020864531}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772020867932}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772020867932}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772020868664}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772020868664}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772020868665}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772020978607}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772020978607}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772020978607}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772020979637}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772020979638}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772020986747}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772020986747}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772020986756}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772020986771}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772020990030}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772020990030}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772020990746}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772020990746}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772020990746}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021001219}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021001220}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021001220}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021002272}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021002272}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772021008862}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772021008862}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772021008870}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772021008961}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772021011953}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772021011953}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772021012605}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772021012606}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772021012606}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021020928}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021020929}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021020929}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021021940}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021021940}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772021028540}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772021028540}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772021028549}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772021028607}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772021031613}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772021031613}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772021032321}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772021032321}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772021032321}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021050153}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021050154}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021050154}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021051197}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021051197}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772021057762}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772021057762}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772021057772}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772021057787}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772021061004}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772021061004}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772021061641}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772021061642}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772021061642}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021147686}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021147687}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021147687}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021148770}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021148770}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772021156192}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772021156192}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772021156201}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772021156216}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772021159344}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772021159345}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772021160057}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772021160057}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772021160057}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021282519}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021282519}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021282519}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021283503}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021283503}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772021289978}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772021289978}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772021289986}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772021290001}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772021293199}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772021293199}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772021293831}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772021293832}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772021293832}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021634424}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021634425}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021634425}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021635446}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021635446}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772021642150}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772021642150}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772021642159}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772021642218}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772021645225}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772021645225}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772021645852}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772021645853}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772021645853}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021758244}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021758245}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021758245}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021759360}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021759360}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772021855489}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772021855489}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772021855490}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772021856500}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772021856500}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772021863917}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772021863917}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772021863926}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772021863979}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772021867065}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772021867065}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772021867707}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772021867708}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772021867708}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772022444605}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772022444606}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772022444606}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772022445643}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772022445643}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772022446282}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772022446282}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772022446290}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772022446304}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772022449528}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772022449529}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772022450190}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772022450190}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772022450190}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772022549028}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772022549028}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772022549028}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772022550106}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772022550106}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772022550741}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772022550741}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772022550756}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772022550771}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772022554014}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772022554014}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772022554693}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772022554693}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772022554693}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772022632806}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772022632807}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772022632807}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772022633801}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772022633801}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772022640310}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772022640310}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772022640318}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772022640379}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772022643463}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772022643463}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772022644126}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772022644126}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772022644126}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772022729427}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772022729427}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772022729427}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772022730492}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772022730492}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772022731132}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772022731133}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772022731148}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772022731163}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772022734310}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772022734310}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772022734955}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772022734956}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772022734956}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772022887886}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772022887886}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772022887886}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772022888915}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772022888915}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772022888923}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772022888937}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772022892193}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772022892193}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772022892849}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772022892849}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772022892849}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772069443117}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772069443117}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772069443117}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772069444331}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772069444331}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772069451005}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772069451005}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772069451014}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772069451044}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772069455087}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772069455087}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772069456686}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772069456687}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772069456687}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772069457482}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772069457482}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772069457482}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "dset"}, "timestamp": 1772069457484}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env dset", "data": {}, "timestamp": 1772069459068}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.rollout", "data": {}, "timestamp": 1772069459068}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "calling env.rollout", "data": {}, "timestamp": 1772069459069}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772070130840}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772070130840}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772070130840}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772070131932}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772070131932}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772070138955}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772070138955}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772070138964}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772070138977}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772070142528}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772070142528}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772070143933}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772070143934}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772070143934}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772070158287}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772070158287}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772070158287}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772070159362}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772070159362}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772070165804}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772070165804}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772070165813}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772070165828}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772070169104}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772070169105}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772070170656}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772070170656}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772070170656}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772070187009}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772070187010}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772070187010}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772070188038}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772070188038}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772070194478}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772070194478}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772070194486}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772070194515}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772070197725}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772070197725}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772070199102}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772070199102}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772070199102}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772070292018}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772070292018}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772070292018}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772070293069}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772070293069}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772070299534}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772070299534}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772070299543}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772070299559}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772070302803}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772070302803}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772070304154}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772070304154}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772070304155}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772070304833}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772070304833}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772070304833}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "dset"}, "timestamp": 1772070304834}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env dset", "data": {}, "timestamp": 1772070306917}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.rollout", "data": {}, "timestamp": 1772070306917}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "calling env.rollout", "data": {}, "timestamp": 1772070306917}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772070923808}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772070923808}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772070923808}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772070924816}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772070924816}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772070931464}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772070931464}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772070931473}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772070931499}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772070934645}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772070934645}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772070936027}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772070936028}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772070936028}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772070939193}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772070939193}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772070939193}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "dset"}, "timestamp": 1772070939194}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env dset", "data": {}, "timestamp": 1772070940442}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.rollout", "data": {}, "timestamp": 1772070940442}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "calling env.rollout", "data": {}, "timestamp": 1772070940443}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772071155906}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772071155906}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772071155906}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772071156898}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772071156898}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772071163365}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772071163365}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772071163374}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772071163390}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772071166600}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772071166600}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772071168042}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772071168043}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772071168043}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772071168726}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772071168726}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772071168726}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "dset"}, "timestamp": 1772071168727}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env dset", "data": {}, "timestamp": 1772071169781}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.rollout", "data": {}, "timestamp": 1772071169781}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "calling env.rollout", "data": {}, "timestamp": 1772071169781}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772071232574}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772071232574}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772071232574}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772071233547}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772071233547}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772071240194}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772071240194}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772071240203}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772071240225}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772071243389}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772071243389}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772071244632}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772071244633}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772071244633}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772071245452}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772071245452}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772071245452}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "dset"}, "timestamp": 1772071245453}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env dset", "data": {}, "timestamp": 1772071246576}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.rollout", "data": {}, "timestamp": 1772071246576}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "calling env.rollout", "data": {}, "timestamp": 1772071246576}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772072400336}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772072400337}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772072400337}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772072401349}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772072401349}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772072408065}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772072408065}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772072408075}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772072408102}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772072411553}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772072411553}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772072412868}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772072412869}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772072412869}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772072413677}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772072413678}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772072413678}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772072413679}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772072415726}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772072415727}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772072415770}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772072415805}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772072458036}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772072458036}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772072458036}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772072459089}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772072459089}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772072466130}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772072466130}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772072466139}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772072466154}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772072469623}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772072469623}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772072470913}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772072470913}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772072470914}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772072471706}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772072471706}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772072471706}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772072471707}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772072472837}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772072472837}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772072472880}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772072472917}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772072945018}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772072945019}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772072945019}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772072946011}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772072946011}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772072952708}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772072952708}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772072952716}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772072952742}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772072955832}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772072955832}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772072957208}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772072957208}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772072957208}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772072957977}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772072957977}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772072957977}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772072957978}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772072959137}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772072959137}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772072959171}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772072959206}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772073201750}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772073201750}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772073201750}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772073202773}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772073202773}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772073209395}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772073209395}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772073209403}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772073209432}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772073212703}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772073212703}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772073214180}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772073214181}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073214181}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073214993}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772073214994}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772073214994}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772073214995}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772073216031}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772073216031}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772073216070}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772073216109}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772073296975}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772073296975}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772073296975}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772073297999}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772073297999}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772073304347}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772073304347}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772073304355}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772073304384}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772073307644}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772073307644}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772073309007}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772073309008}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073309008}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073309815}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772073309815}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772073309815}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772073309816}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772073310863}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772073310863}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772073310902}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772073310943}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772073386551}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772073386552}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772073386552}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772073387555}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772073387555}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772073393999}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772073393999}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772073394008}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772073394040}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772073397151}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772073397151}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772073398399}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772073398400}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073398400}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073399182}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772073399182}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772073399182}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772073399184}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772073401225}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772073401225}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772073401270}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772073401311}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772073534411}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772073534411}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772073534411}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772073535398}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772073535398}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772073541991}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772073541991}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772073542003}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772073542031}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772073545214}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772073545214}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772073546508}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772073546509}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073546509}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073549692}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772073549692}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772073549692}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772073549694}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772073550801}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772073550801}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772073551742}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772073552742}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772073784427}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772073784427}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772073784427}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772073785417}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772073785417}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772073791851}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772073791851}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772073791859}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772073791875}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772073794975}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772073794975}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772073795591}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772073795592}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073795592}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073798701}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772073798701}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772073798701}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772073798702}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772073799765}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772073799765}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772073800718}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772073801716}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772073890478}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772073890479}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772073890479}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772073891480}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772073891480}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772073897762}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772073897762}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772073897771}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772073897799}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772073900924}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772073900925}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772073902336}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772073902337}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073902337}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772073905353}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772073905354}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772073905354}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772073905355}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772073906414}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772073906414}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772073907370}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772073908369}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772074009874}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772074009874}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772074009874}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772074010892}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772074010892}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772074017554}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772074017554}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772074017569}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772074017588}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772074020786}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772074020786}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772074022062}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772074022063}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772074022063}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772074022862}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772074022862}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772074022862}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772074022863}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772074023996}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772074023996}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772074024037}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772074024073}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772076028737}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772076028737}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772076028737}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772076029792}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772076029792}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772076036871}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772076036871}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772076036879}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772076036894}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772076040166}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772076040166}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772076041399}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772076041400}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772076041400}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772076042173}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772076042173}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772076042173}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772076042175}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772076044073}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772076044073}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772076044115}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772076044151}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772076177533}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772076177534}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772076177534}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772076178560}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772076178560}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772076185026}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772076185026}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772076185034}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772076185060}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772076188166}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772076188166}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772076189456}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772076189457}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772076189457}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772076190243}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772076190243}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772076190243}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772076190245}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772076191326}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772076191326}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772076191360}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772076191396}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772076459460}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772076459460}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772076459460}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772076460532}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772076460532}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772076466921}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772076466921}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772076466929}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772076466956}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772076470009}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772076470009}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772076471366}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772076471366}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772076471366}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772076472171}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772076472171}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772076472171}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772076472172}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772076473239}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772076473239}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772076473274}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772076473310}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772078346617}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772078346617}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772078346617}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772078347670}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772078347670}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772078354019}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772078354019}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772078354027}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772078354054}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772078357178}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772078357178}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772078357817}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772078357817}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772078357817}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772078358599}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772078358599}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772078358599}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772078358601}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772078359626}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772078359626}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772078359660}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772078359694}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772086164575}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772086164576}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772086164576}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772086165570}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772086165570}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772086172252}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772086172252}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772086172260}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772086172292}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772086175420}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772086175420}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772086176724}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772086176725}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772086176725}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772086177523}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772086177523}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772086177523}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772086177524}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772086178542}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772086178542}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772086178577}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772086178613}
+{"hypothesisId": "H0", "location": "plan.py:main", "message": "main ENTRY", "data": {}, "timestamp": 1772100551399}
+{"hypothesisId": "H0", "location": "plan.py:planning_main", "message": "planning_main ENTRY", "data": {}, "timestamp": 1772100551399}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "before torch.device", "data": {}, "timestamp": 1772100551399}
+{"hypothesisId": "H4a", "location": "plan.py:device", "message": "after torch.device", "data": {"device": "cuda:0"}, "timestamp": 1772100552414}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "before wandb.init", "data": {}, "timestamp": 1772100552414}
+{"hypothesisId": "H4c", "location": "plan.py:wandb", "message": "after wandb.init", "data": {}, "timestamp": 1772100559080}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "before OmegaConf.load", "data": {}, "timestamp": 1772100559080}
+{"hypothesisId": "H4b", "location": "plan.py:model_cfg", "message": "after OmegaConf.load", "data": {}, "timestamp": 1772100559089}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "before dataset load", "data": {}, "timestamp": 1772100559114}
+{"hypothesisId": "H4", "location": "plan.py:dataset", "message": "after dataset load", "data": {}, "timestamp": 1772100562610}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "before load_model", "data": {}, "timestamp": 1772100562610}
+{"hypothesisId": "H4", "location": "plan.py:load_model", "message": "after load_model", "data": {}, "timestamp": 1772100563889}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "before gym.make loop", "data": {"n_evals": 1}, "timestamp": 1772100563890}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "before gym.make env 0", "data": {"idx": 0}, "timestamp": 1772100563890}
+{"hypothesisId": "H2", "location": "plan.py:env", "message": "after gym.make env 0", "data": {"idx": 0}, "timestamp": 1772100564707}
+{"hypothesisId": "H1", "location": "plan.py:env", "message": "after all gym.make", "data": {}, "timestamp": 1772100564707}
+{"hypothesisId": "H3", "location": "plan.py:workspace", "message": "before PlanWorkspace", "data": {}, "timestamp": 1772100564707}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "prepare_targets start", "data": {"goal_source": "random_state"}, "timestamp": 1772100564708}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.update_env", "data": {}, "timestamp": 1772100565932}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before sample_random_init_goal_states", "data": {}, "timestamp": 1772100565932}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare init", "data": {}, "timestamp": 1772100565972}
+{"hypothesisId": "H3", "location": "plan.py:prepare_targets", "message": "before env.prepare goal", "data": {}, "timestamp": 1772100566012}

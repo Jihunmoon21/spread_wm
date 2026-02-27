@@ -26,12 +26,12 @@ hydra:
 
 # model to load for planning
 ckpt_base_path: /home/jihun/spread # put absolute path here. Checkpoints will be loaded from ${ckpt_base_path}/outputs
-model_name: null
+model_name: "2025-11-02/granular"
 model_epoch: 1 # latest # 임의 조정
 
 seed: 99
 n_evals: 10 # 25
-goal_source: 'dset' # 'random_state' or 'dset' or 'random_action' 
+goal_source: 'random_state' # 'random_state' or 'dset' or 'random_action' 
 goal_H: 3 # specifies how far away the goal is if goal_source is 'dset'
 n_plot_samples: 10
 
@@ -48,12 +48,44 @@ objective:
 lora:
   enabled: true
   online: true
+  baseline_type: standard         # standard | replay | ema | ewc | ensemble | proxy_oa
   ensemble: true                  # ← 기존 ensemble_lora.enabled 대체
   no_ensemble_control: false     # 대조군 모드: true 시 앙상블 평가 없이 최근 멤버만 사용
   lr: 0.005                    # LoRA learning rate (기본값: 1e-4)
   visual_loss_weight: 1.0
   proprio_loss_weight: 0.5
   ensemble_forgetting: false
+  # Example: python granular_plan.py ... lora.baseline_type=replay
+  replay:
+    beta: 0.5
+    buffer_max_rollouts: 512
+    max_memory_mb: 5000
+    sample_batch_size: 2
+    sample_prev_tasks_only: true
+    store_every_n_updates: 1
+    state_io_dir: "./lora_cache/replay_state"
+  # Example: python granular_plan.py ... lora.baseline_type=ema
+  ema:
+    decay: 0.99
+    lambda: 1e-2
+  # Example: python granular_plan.py ... lora.baseline_type=ewc
+  ewc:
+    # Strong regularization by default to emphasize forgetting mitigation
+    # (often at the cost of weaker forward transfer)
+    lambda: 3e-2
+    fisher_decay: 0.9
+    min_fisher: 1e-8
+  proxy:
+    # Tuned for stronger adaptation within ~100 online steps (Proxy OA baseline)
+    lr: 2e-5
+    grad_clip_norm: 0.5
+    inner_steps: 5
+    encoder_lr_scale: 0.1
+    predictor_lr_scale: 3.0
+    head_lr_scale: 2.0
+    decoder_lr_scale: 0.5
+    l2sp_lambda: 5e-6
+    sync_timing: false
   
   # 태스크 전환: loss 기반 전환 설정
   task_switch:
@@ -92,3 +124,11 @@ lora:
       task_change_evaluation_steps: 1
     consolidation_method: "best_only"
     consolidate_after_tasks: 5
+
+runner:
+  mpc_iters_per_task: 1
+  use_spawn_worker: true
+  task_timeout_seconds: 1000
+  stop_on_failure: false
+  task_sequence_preset: granular_8shift   # granular_8shift | granular_ablation_short
+  max_tasks: null

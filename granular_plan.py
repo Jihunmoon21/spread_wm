@@ -27,10 +27,7 @@ from planning.evaluator import PlanEvaluator
 from utils import cfg_to_dict, seed, move_to_device
 from collections import deque, OrderedDict
 
-from models.vit import ViTPredictor
-from models.lora import LoRA_ViT_spread
-from planning.online import OnlineLora
-from planning.lora_ensemble import EnsembleOnlineLora
+from planning.baselines.factory import create_online_learner
 
 warnings.filterwarnings("ignore")
 log = logging.getLogger(__name__)
@@ -174,17 +171,22 @@ class PlanWorkspace:
 
         # --- LoRA 학습 관련 설정 및 객체 생성 ---
         self.online_learner = None
-        self.is_lora_enabled = self.cfg_dict.get("lora", {}).get("enabled", False)
-        self.is_online_lora = self.cfg_dict.get("lora", {}).get("online", False)
+        lora_cfg = self.cfg_dict.get("lora", {}) or {}
+        self.baseline_type = str(lora_cfg.get("baseline_type", "standard")).lower()
+        self.is_lora_enabled = bool(lora_cfg.get("enabled", False))
+        self.is_online_lora = bool(lora_cfg.get("online", False))
+        print(
+            f"INFO: baseline_type={self.baseline_type}, "
+            f"lora.enabled={self.is_lora_enabled}, lora.online={self.is_online_lora}"
+        )
 
-        if self.is_lora_enabled:
-            use_ensemble_lora = self.cfg_dict.get("lora", {}).get("ensemble", False)
-            if use_ensemble_lora:
-                print("INFO: Ensemble LoRA training enabled. Initializing EnsembleOnlineLora module.")
-                self.online_learner = EnsembleOnlineLora(workspace=self)
-            else:
-                print("INFO: Standard LoRA training enabled. Initializing OnlineLora module.")
-                self.online_learner = OnlineLora(workspace=self) # 온라인 모드 강제
+        self.online_learner = create_online_learner(self)
+        if self.online_learner is not None:
+            print(f"INFO: Online learner initialized: {type(self.online_learner).__name__}")
+            if self.baseline_type == "proxy_oa":
+                # Proxy OA is full-model FT baseline and does not use LoRA-specific flows.
+                self.is_lora_enabled = False
+                self.is_online_lora = False
             if hasattr(self.online_learner, "check_task_change") and current_task_id is not None:
                 try:
                     changed = self.online_learner.check_task_change(current_task_id)
@@ -496,7 +498,11 @@ class PlanWorkspace:
             actions=actions_init,
         )
         logs, successes, _, _ = self.evaluator.eval_actions(
-            actions.detach(), action_len, save_video=True, filename="output_final"
+            actions.detach(),
+            action_len,
+            save_video=True,
+            filename="output_final",
+            learning_enabled=False,
         )
         logs = {f"final_eval/{k}": v for k, v in logs.items()}
         self.wandb_run.log(logs)
@@ -550,7 +556,20 @@ def _task_worker(
             Path(model_path) / "checkpoints" / f"model_{task_cfg_dict['model_epoch']}.pth"
         )
         device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-        model = load_model(model_ckpt, model_cfg, num_action_repeat, device=device)
+        lora_cfg = task_cfg_dict.get("lora", {}) or {}
+        baseline_type = str(lora_cfg.get("baseline_type", "standard")).lower()
+        use_lora_wrapper = baseline_type != "proxy_oa"
+        print(
+            f"[task_worker] baseline_type={baseline_type} "
+            f"use_lora_wrapper={use_lora_wrapper}"
+        )
+        model = load_model(
+            model_ckpt,
+            model_cfg,
+            num_action_repeat,
+            device=device,
+            use_lora_wrapper=use_lora_wrapper,
+        )
 
         env_args = list(model_cfg.env.args) if model_cfg.env.args is not None else []
         env_kwargs = (
@@ -560,7 +579,20 @@ def _task_worker(
         )
 
         env_override = {**(base_env_overrides or {}), **overrides}
+        if model_cfg.env.name == "deformable_env":
+            forced_object = env_override.get("object_name")
+            if forced_object is not None:
+                env_kwargs["object_name"] = forced_object
+                # Avoid duplicate-key error in gym.make(**env_kwargs, **env_override)
+                env_override.pop("object_name", None)
+            print(
+                f"[task_worker] deformable_env object_name={env_kwargs.get('object_name')} "
+                f"overrides={env_override}"
+            )
         n_evals = task_cfg_dict["n_evals"]
+        if model_cfg.env.name == "deformable_env" and n_evals != 1:
+            print(f"[task_worker] deformable_env forces n_evals=1 (requested={n_evals})")
+            n_evals = 1
         task_start = time.time()
 
         if model_cfg.env.name in ("wall", "deformable_env"):
@@ -608,6 +640,26 @@ def _task_worker(
             current_task_id=task_idx + 1,
         )
 
+        # Restore learner state (e.g., EWC fisher/optimal params) across tasks when provided.
+        learner_state_in = (
+            initial_ensemble_state.get("learner_state")
+            if isinstance(initial_ensemble_state, dict)
+            else None
+        )
+        if (
+            learner_state_in is not None
+            and getattr(plan_workspace, "online_learner", None) is not None
+            and hasattr(plan_workspace.online_learner, "import_state")
+        ):
+            try:
+                plan_workspace.online_learner.import_state(learner_state_in)
+                print(
+                    f"🔁 Imported learner_state for task {task_idx + 1} "
+                    f"({type(plan_workspace.online_learner).__name__})"
+                )
+            except Exception as e:
+                print(f"⚠️  Failed to import learner_state: {e}")
+
         mode = (mode or "train").lower()
         eval_metadata = eval_metadata or {}
         if mode not in {"train", "evaluate"}:
@@ -645,16 +697,11 @@ def _task_worker(
                                 f"(is_online_lora={plan_workspace.is_online_lora}, learner={type(learner) if learner else None})"
                             )
                     else:
-                        print(f"⚠️  Forced LoRA path not found: {forced_lora_path}")
-                        result_queue.put(
-                            {
-                                "status": "error",
-                                "error": f"forced_lora_path not found: {forced_lora_path}",
-                                "task_id": task_idx + 1,
-                                "mode": mode,
-                            }
+                        print(
+                            f"⚠️  Forced LoRA path not found: {forced_lora_path} "
+                            "(falling back to current in-memory model)."
                         )
-                        return
+                        eval_metadata["forced_lora_path"] = None
                 except Exception as e:
                     print(f"⚠️  Failed to apply forced LoRA weights from {forced_lora_path}: {e}")
                     result_queue.put(
@@ -908,6 +955,25 @@ def _task_worker(
         }
         if forward_transfer_metrics:
             summary["forward_transfer"] = forward_transfer_metrics
+        replay_stats = None
+        if (
+            getattr(plan_workspace, "online_learner", None) is not None
+            and hasattr(plan_workspace.online_learner, "get_replay_stats")
+        ):
+            try:
+                replay_stats = plan_workspace.online_learner.get_replay_stats()
+            except Exception as e:
+                print(f"⚠️  Failed to get replay stats: {e}")
+                replay_stats = None
+        if isinstance(replay_stats, dict):
+            summary["replay"] = replay_stats
+            log_entries.append(
+                {
+                    f"task_{task_idx + 1}/replay/buffer_items": replay_stats.get("buffer_items", 0),
+                    f"task_{task_idx + 1}/replay/buffer_memory_mb": replay_stats.get("buffer_memory_mb", 0.0),
+                    f"task_{task_idx + 1}/replay/sampled_items": replay_stats.get("sampled_items", 0),
+                }
+            )
         if final_mpc_visual:
             summary["final_mpc_visual_loss"] = final_mpc_visual
             log_entries.append(
@@ -925,6 +991,23 @@ def _task_worker(
             )
             if ensemble_eval_summary:
                 summary["ensemble_evaluation"] = ensemble_eval_summary
+
+        learner_state = None
+        if (
+            is_training
+            and getattr(plan_workspace, "online_learner", None) is not None
+        ):
+            if hasattr(plan_workspace.online_learner, "on_task_end"):
+                try:
+                    plan_workspace.online_learner.on_task_end()
+                except Exception as e:
+                    print(f"⚠️  online_learner.on_task_end failed: {e}")
+
+            if hasattr(plan_workspace.online_learner, "export_state"):
+                try:
+                    learner_state = plan_workspace.online_learner.export_state()
+                except Exception as e:
+                    print(f"⚠️  Failed to export learner_state: {e}")
 
         ensemble_state = None
         if (
@@ -968,6 +1051,7 @@ def _task_worker(
                 "logs": log_entries,
                 "summary": summary,
                 "ensemble_state": ensemble_state,
+                "learner_state": learner_state,
             }
         )
     except Exception:
@@ -979,11 +1063,13 @@ def _task_worker(
             }
         )
     finally:
+        did_call_env_close = False
         if env is not None:
             if hasattr(env, "envs"):
                 for e in env.envs:
                     close_fn = getattr(e, "close", None)
                     if callable(close_fn):
+                        did_call_env_close = True
                         try:
                             close_fn()
                         except Exception:
@@ -991,17 +1077,26 @@ def _task_worker(
             else:
                 close_fn = getattr(env, "close", None)
                 if callable(close_fn):
+                    did_call_env_close = True
                     try:
                         close_fn()
                     except Exception:
                         pass
-        try:
-            import pyflex
+        # Avoid double-clean: if env close path already ran, pyflex may already be cleaned.
+        skip_pyflex_clean = str(os.environ.get("FLEX_SKIP_PYFLEX_CLEAN", "")).strip().lower() in (
+            "1",
+            "true",
+            "yes",
+            "on",
+        )
+        if not did_call_env_close and not skip_pyflex_clean:
+            try:
+                import pyflex
 
-            if hasattr(pyflex, "is_initialized") and pyflex.is_initialized():
-                pyflex.clean()
-        except Exception:
-            pass
+                if hasattr(pyflex, "is_initialized") and pyflex.is_initialized():
+                    pyflex.clean()
+            except Exception:
+                pass
 
 
 def load_ckpt(snapshot_path, device):
@@ -1020,7 +1115,7 @@ def load_ckpt(snapshot_path, device):
     result["epoch"] = payload["epoch"]
     return result
 
-def load_model(model_ckpt, train_cfg, num_action_repeat, device):
+def load_model(model_ckpt, train_cfg, num_action_repeat, device, use_lora_wrapper=True):
     result = {}
     if model_ckpt.exists():
         result = load_ckpt(model_ckpt, device)
@@ -1062,6 +1157,7 @@ def load_model(model_ckpt, train_cfg, num_action_repeat, device):
         concat_dim=train_cfg.concat_dim,
         num_action_repeat=num_action_repeat,
         num_proprio_repeat=train_cfg.num_proprio_repeat,
+        use_lora_wrapper=use_lora_wrapper,
     )
     model.to(device)
     return model
@@ -1083,6 +1179,34 @@ class DummyWandbRun:
 
     def finish(self):
         pass
+
+
+def _get_granular_task_sequence(preset_name):
+    preset = str(preset_name or "granular_8shift").strip().lower()
+    presets = {
+        "granular_8shift": [
+            {"table_color": "purple", "camera_view": 0},
+            {"table_color": "brown"},
+            {"granular_radius": 0.25, "camera_view": 0},
+            {"table_color": "brown", "granular_radius": 0.25},
+            {"camera_view": 0},
+            {"table_color": "purple"},
+            {"table_color": "brown", "camera_view": 0},
+            {"table_color": "purple", "granular_radius": 0.25},
+        ],
+        "granular_ablation_short": [
+            {"table_color": "purple", "camera_view": 0},
+            {"table_color": "brown"},
+            {"granular_radius": 0.25, "camera_view": 0},
+        ],
+    }
+    if preset not in presets:
+        print(
+            f"⚠️  Unknown runner.task_sequence_preset='{preset_name}'. "
+            "Falling back to 'granular_8shift'."
+        )
+        preset = "granular_8shift"
+    return presets[preset]
 
 
 def planning_main(cfg_dict):
@@ -1107,18 +1231,36 @@ def planning_main(cfg_dict):
     if base_env_overrides:
         print(f"Base environment config: {base_env_overrides}")
 
-    # 연속 학습 태스크 시퀀스 정의
-    task_sequence = [
-        {"table_color": "purple", "camera_view": 0},
-        {"table_color": "brown"},
-        {"granular_radius": 0.25, "camera_view": 0},
-        {"table_color": "brown", "granular_radius": 0.25},
-        {"camera_view": 0},
-        {"table_color": "purple"},
-        {"table_color": "brown", "camera_view": 0},
-        {"table_color": "purple", "granular_radius": 0.25},
-    ]
-    mpc_iters_per_task = 25    # 각 태스크당 최대 MPC iteration 수
+    runner_cfg = deepcopy(cfg_dict.get("runner", {}) or {})
+    if "use_spawn_worker" in cfg_dict and "use_spawn_worker" not in runner_cfg:
+        print(
+            "⚠️  Deprecated root key 'use_spawn_worker' detected. "
+            "Please move it to runner.use_spawn_worker."
+        )
+        runner_cfg["use_spawn_worker"] = cfg_dict["use_spawn_worker"]
+    if "task_timeout_seconds" in cfg_dict and "task_timeout_seconds" not in runner_cfg:
+        print(
+            "⚠️  Deprecated root key 'task_timeout_seconds' detected. "
+            "Please move it to runner.task_timeout_seconds."
+        )
+        runner_cfg["task_timeout_seconds"] = cfg_dict["task_timeout_seconds"]
+
+    task_sequence_preset = runner_cfg.get("task_sequence_preset", "granular_8shift")
+    task_sequence = _get_granular_task_sequence(task_sequence_preset)
+    max_tasks = runner_cfg.get("max_tasks", None)
+    if max_tasks is not None:
+        max_tasks = int(max_tasks)
+        if max_tasks > 0:
+            task_sequence = task_sequence[:max_tasks]
+
+    mpc_iters_per_task = int(runner_cfg.get("mpc_iters_per_task", 1))
+    stop_on_failure = bool(runner_cfg.get("stop_on_failure", False))
+
+    print(
+        f"[planning_main] runner preset={task_sequence_preset}, tasks={len(task_sequence)}, "
+        f"mpc_iters_per_task={mpc_iters_per_task}, stop_on_failure={stop_on_failure}"
+    )
+
     overall_logs = []
     task_summaries = []
     forgetting_history = []
@@ -1129,7 +1271,9 @@ def planning_main(cfg_dict):
     ensemble_cache_dir = os.path.abspath(ensemble_cfg.get("cache_dir", "./lora_cache"))
 
     ctx = mp.get_context("spawn")
-    timeout_seconds = cfg_dict.get("task_timeout_seconds", 1000) # 자식 프로세스를 기다리는 시간
+    use_spawn_worker = bool(runner_cfg.get("use_spawn_worker", True))
+    print(f"[planning_main] env={model_cfg.env.name} use_spawn_worker={use_spawn_worker}")
+    timeout_seconds = int(runner_cfg.get("task_timeout_seconds", 1000))  # worker wait timeout
     failures = []
     wandb_global_step = 0
     ensemble_forgetting = cfg_dict.get("lora", {}).get("ensemble_forgetting", False)
@@ -1177,7 +1321,6 @@ def planning_main(cfg_dict):
             cf_planner_cfg["sub_planner"]["logging_prefix"] = cf_prefix
         cf_task_cfg["wandb_logging"] = False
 
-        cf_queue = ctx.Queue()
         eval_metadata = {
             "kind": "catastrophic_forgetting",
             "source_task": task_idx + 1,
@@ -1189,54 +1332,84 @@ def planning_main(cfg_dict):
             "forced_lora_path": forced_lora_path,
             "forced_lora_task_id": task_idx + 1 if mode_label == "current_model" else (prev_idx + 1),
         }
-        cf_proc = ctx.Process(
-            target=_task_worker,
-            args=(
-                prev_idx,
-                cf_task_cfg,
-                cf_overrides,
-                base_env_overrides,
-                model_cfg_path,
-                1,
-                initial_state,
-                cf_queue,
-            ),
-            kwargs={
-                "mode": "evaluate",
-                "eval_metadata": eval_metadata,
-            },
-        )
-        cf_proc.start()
-        cf_proc.join(timeout_seconds)
-
-        if cf_proc.is_alive():
-            print(
-                f"⏱️  CF evaluation ({mode_label}) for Task {prev_idx + 1} timed out after {timeout_seconds} seconds. Terminating process."
+        if use_spawn_worker:
+            cf_queue = ctx.Queue()
+            cf_proc = ctx.Process(
+                target=_task_worker,
+                args=(
+                    prev_idx,
+                    cf_task_cfg,
+                    cf_overrides,
+                    base_env_overrides,
+                    model_cfg_path,
+                    1,
+                    initial_state,
+                    cf_queue,
+                ),
+                kwargs={
+                    "mode": "evaluate",
+                    "eval_metadata": eval_metadata,
+                },
             )
-            cf_proc.terminate()
-            cf_proc.join()
-            cf_queue.close()
-            cf_queue.join_thread()
-            return {
-                "task_id": prev_idx + 1,
-                "source_task": task_idx + 1,
-                "status": "timeout",
-                "mode": mode_label,
-                "evaluation": None,
-                "error": "timeout",
-            }, None
+            cf_proc.start()
+            cf_proc.join(timeout_seconds)
 
-        try:
-            cf_result = cf_queue.get_nowait()
-        except mp_queue.Empty:
-            cf_result = {
-                "status": "error",
-                "error": "No result received",
-                "task_id": prev_idx + 1,
-            }
-        finally:
-            cf_queue.close()
-            cf_queue.join_thread()
+            if cf_proc.is_alive():
+                print(
+                    f"⏱️  CF evaluation ({mode_label}) for Task {prev_idx + 1} timed out after {timeout_seconds} seconds. Terminating process."
+                )
+                cf_proc.terminate()
+                cf_proc.join()
+                cf_queue.close()
+                cf_queue.join_thread()
+                return {
+                    "task_id": prev_idx + 1,
+                    "source_task": task_idx + 1,
+                    "status": "timeout",
+                    "mode": mode_label,
+                    "evaluation": None,
+                    "error": "timeout",
+                }, None
+
+            try:
+                cf_result = cf_queue.get_nowait()
+            except mp_queue.Empty:
+                cf_result = {
+                    "status": "error",
+                    "error": "No result received",
+                    "task_id": prev_idx + 1,
+                }
+            finally:
+                cf_queue.close()
+                cf_queue.join_thread()
+        else:
+            cf_queue = mp_queue.Queue()
+            try:
+                _task_worker(
+                    prev_idx,
+                    cf_task_cfg,
+                    cf_overrides,
+                    base_env_overrides,
+                    model_cfg_path,
+                    1,
+                    initial_state,
+                    cf_queue,
+                    mode="evaluate",
+                    eval_metadata=eval_metadata,
+                )
+                cf_result = cf_queue.get_nowait()
+            except mp_queue.Empty:
+                cf_result = {
+                    "status": "error",
+                    "error": "No result received",
+                    "task_id": prev_idx + 1,
+                }
+            except Exception as e:
+                cf_result = {
+                    "status": "error",
+                    "error": f"Inline CF worker failed: {e}",
+                    "task_id": prev_idx + 1,
+                }
 
         if cf_result.get("status") == "success":
             evaluation_payload = cf_result.get("evaluation", {})
@@ -1284,6 +1457,7 @@ def planning_main(cfg_dict):
         "memory_usage": 0.0,
         "access_frequency": {},
         "active_member_task_id": None,
+        "learner_state": None,
     }
 
     for task_idx, overrides in enumerate(task_sequence):
@@ -1298,48 +1472,76 @@ def planning_main(cfg_dict):
         if "sub_planner" in planner_cfg and isinstance(planner_cfg["sub_planner"], dict):
             planner_cfg["sub_planner"]["logging_prefix"] = logging_prefix
 
-        queue = ctx.Queue()
-        proc = ctx.Process(
-            target=_task_worker,
-            args=(
-                task_idx,
-                task_cfg_dict,
-                overrides,
-                base_env_overrides,
-                model_cfg_path,
-                mpc_iters_per_task,
-                current_ensemble_state,
-                queue,
-            ),
-        )
-        proc.start()
-        proc.join(timeout_seconds)
+        if use_spawn_worker:
+            queue = ctx.Queue()
+            proc = ctx.Process(
+                target=_task_worker,
+                args=(
+                    task_idx,
+                    task_cfg_dict,
+                    overrides,
+                    base_env_overrides,
+                    model_cfg_path,
+                    mpc_iters_per_task,
+                    current_ensemble_state,
+                    queue,
+                ),
+            )
+            proc.start()
+            proc.join(timeout_seconds)
 
-        if proc.is_alive():
-            print(f"⏱️  Task {task_idx + 1} timed out after {timeout_seconds} seconds. Terminating process.")
-            proc.terminate()
-            proc.join()
-            failures.append({"task_id": task_idx + 1, "status": "timeout"})
-            queue.close()
-            queue.join_thread()
-            continue
+            if proc.is_alive():
+                print(f"⏱️  Task {task_idx + 1} timed out after {timeout_seconds} seconds. Terminating process.")
+                proc.terminate()
+                proc.join()
+                failures.append({"task_id": task_idx + 1, "status": "timeout"})
+                queue.close()
+                queue.join_thread()
+                if stop_on_failure:
+                    print("🛑 stop_on_failure=true, aborting remaining tasks.")
+                    break
+                continue
 
-        result = None
-        try:
-            result = queue.get_nowait()
-        except mp_queue.Empty:
-            result = {"status": "error", "error": "No result received", "task_id": task_idx + 1}
-        finally:
-            queue.close()
-            queue.join_thread()
+            result = None
+            try:
+                result = queue.get_nowait()
+            except mp_queue.Empty:
+                result = {"status": "error", "error": "No result received", "task_id": task_idx + 1}
+            finally:
+                queue.close()
+                queue.join_thread()
+        else:
+            queue = mp_queue.Queue()
+            try:
+                _task_worker(
+                    task_idx,
+                    task_cfg_dict,
+                    overrides,
+                    base_env_overrides,
+                    model_cfg_path,
+                    mpc_iters_per_task,
+                    current_ensemble_state,
+                    queue,
+                )
+                result = queue.get_nowait()
+            except mp_queue.Empty:
+                result = {"status": "error", "error": "No result received", "task_id": task_idx + 1}
+            except Exception as e:
+                result = {"status": "error", "error": f"Inline worker failed: {e}", "task_id": task_idx + 1}
 
         if result["status"] == "success":
             overall_logs.extend(result.get("logs", []))
             summary = result.get("summary", {})
             task_summaries.append(summary)
             ensemble_state = result.get("ensemble_state")
+            learner_state = result.get("learner_state")
             if ensemble_state is not None:
+                prev_learner_state = current_ensemble_state.get("learner_state")
                 current_ensemble_state = ensemble_state
+                if prev_learner_state is not None and "learner_state" not in current_ensemble_state:
+                    current_ensemble_state["learner_state"] = prev_learner_state
+            if learner_state is not None:
+                current_ensemble_state["learner_state"] = learner_state
 
             forward_transfer = summary.get("forward_transfer")
             if isinstance(forward_transfer, dict):
@@ -1369,6 +1571,20 @@ def planning_main(cfg_dict):
                         f"task_{summary['task_id']}/mpc/final_visual_loss": value
                     }
                 )
+
+            replay_metrics = summary.get("replay")
+            if isinstance(replay_metrics, dict):
+                print(
+                    f"♻️  Replay stats Task {task_idx + 1}: "
+                    f"buffer_items={replay_metrics.get('buffer_items')}, "
+                    f"buffer_memory_mb={replay_metrics.get('buffer_memory_mb')}, "
+                    f"sampled_items={replay_metrics.get('sampled_items')}"
+                )
+                if wandb_run is not None:
+                    task_prefix = f"task_{summary['task_id']:02d}/replay"
+                    _log_to_wandb(f"{task_prefix}/buffer_items", replay_metrics.get("buffer_items"))
+                    _log_to_wandb(f"{task_prefix}/buffer_memory_mb", replay_metrics.get("buffer_memory_mb"))
+                    _log_to_wandb(f"{task_prefix}/sampled_items", replay_metrics.get("sampled_items"))
 
             if wandb_run is not None:
                 task_prefix = f"task_{summary['task_id']:02d}/mpc"
@@ -1450,11 +1666,19 @@ def planning_main(cfg_dict):
                     current_model_lora_path = os.path.join(
                         ensemble_cache_dir, f"lora_task_{task_idx + 1}.pth"
                     )
+                    forced_current_path = (
+                        current_model_lora_path if os.path.exists(current_model_lora_path) else None
+                    )
+                    if forced_current_path is None:
+                        print(
+                            f"ℹ️  CF current_model: no saved LoRA file at "
+                            f"{current_model_lora_path}; using in-memory model."
+                        )
                     result_current, logs_current = run_forgetting_evaluation(
                         prev_idx,
                         None,
                         "current_model",
-                        forced_lora_path=current_model_lora_path,
+                        forced_lora_path=forced_current_path,
                     )
                     cf_results.append(result_current)
                     if logs_current:
@@ -1469,11 +1693,21 @@ def planning_main(cfg_dict):
                         ensemble_member_lora_path = os.path.join(
                             ensemble_cache_dir, f"lora_task_{prev_idx + 1}.pth"
                         )
+                        forced_member_path = (
+                            ensemble_member_lora_path
+                            if os.path.exists(ensemble_member_lora_path)
+                            else None
+                        )
+                        if forced_member_path is None:
+                            print(
+                                f"ℹ️  CF ensemble_member: no saved LoRA file at "
+                                f"{ensemble_member_lora_path}; using current ensemble state."
+                            )
                         result_member, logs_member = run_forgetting_evaluation(
                             prev_idx,
                             current_ensemble_state,
                             "ensemble_member",
-                            forced_lora_path=ensemble_member_lora_path,
+                            forced_lora_path=forced_member_path,
                         )
                         cf_results.append(result_member)
                         if logs_member:
@@ -1508,6 +1742,9 @@ def planning_main(cfg_dict):
         else:
             failures.append(result)
             print(f"⚠️  Task {task_idx + 1} failed with status {result['status']}: {result.get('error')}")
+            if stop_on_failure:
+                print("🛑 stop_on_failure=true, aborting remaining tasks.")
+                break
 
     print(f"\n{'=' * 25} Granular Continual Planning Finished {'=' * 25}")
     for summary in task_summaries:
@@ -1534,12 +1771,20 @@ def planning_main(cfg_dict):
                 # final_mpc_visual이 dict가 아닌 경우 (직접 값일 수도 있음)
                 final_value = _format_metric(final_mpc_visual)
                 final_mpc_info = f", MPC final_visual_loss={final_value}"
+        replay_info = ""
+        replay_metrics = summary.get("replay", {})
+        if isinstance(replay_metrics, dict) and replay_metrics:
+            replay_info = (
+                f", replay_items={replay_metrics.get('buffer_items')}"
+                f", replay_mem_mb={_format_metric(replay_metrics.get('buffer_memory_mb'))}"
+                f", replay_sampled={replay_metrics.get('sampled_items')}"
+            )
         evaluated_count = summary.get("evaluated_iterations_count", 0)
         evaluated_info = f", evaluated_iterations={evaluated_count}" if evaluated_count > 0 else ""
         print(
             f"Task {summary['task_id']:02d} | overrides={summary['overrides']} | "
             f"steps={summary['planning_steps']} | duration={summary['duration_seconds']:.2f}s"
-            f"{lora_info}{ft_info}{final_mpc_info}{evaluated_info}"
+            f"{lora_info}{ft_info}{final_mpc_info}{replay_info}{evaluated_info}"
         )
 
     if failures:

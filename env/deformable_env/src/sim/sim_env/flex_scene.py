@@ -16,6 +16,17 @@ class FlexScene:
     def set_scene(self, obj, obj_params):
         self.obj = obj
 
+        # Safety guard: granular env in this project expects softgym/PyFleX scene layout.
+        # Loading root/PyFleX (different scene indices) can segfault inside set_scene.
+        if self.obj == "granular":
+            pyflex_path = getattr(pyflex, "__file__", "")
+            if "/softgym/PyFleX/" not in pyflex_path:
+                raise RuntimeError(
+                    "granular requires softgym/PyFleX pyflex binary, "
+                    f"but loaded: {pyflex_path}. "
+                    "Use: source scripts/pyflex_env.sh softgym"
+                )
+
         if self.obj == "rope":
             self.env_idx = 26
             self.scene_params, self.property_params = rope_scene(obj_params)

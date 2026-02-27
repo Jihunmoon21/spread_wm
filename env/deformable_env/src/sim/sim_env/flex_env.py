@@ -1,6 +1,160 @@
+import glob
+import importlib
 import os
+import sys
+from pathlib import Path
+
 import numpy as np
-import pyflex
+
+
+def _prepend_preferred_pyflex_paths():
+    """Ensure local preferred pyflex build dirs are searched first."""
+    repo_root = Path(__file__).resolve().parents[5]
+    user = os.environ.get("USER", "")
+    prefer_user_build = str(os.environ.get("PYFLEX_PREFER_USER_BUILD", "0")).strip().lower() in (
+        "1",
+        "true",
+        "yes",
+        "on",
+    )
+    candidates = []
+
+    # Default to stable build first. Set PYFLEX_PREFER_USER_BUILD=1 to prefer build_${USER}.
+    if prefer_user_build:
+        if user:
+            candidates.append(repo_root / "softgym" / "PyFleX" / "bindings" / f"build_{user}")
+        candidates.append(repo_root / "softgym" / "PyFleX" / "bindings" / "build")
+        if user:
+            candidates.append(repo_root / "PyFleX" / "bindings" / f"build_{user}")
+        candidates.append(repo_root / "PyFleX" / "bindings" / "build")
+    else:
+        candidates.append(repo_root / "softgym" / "PyFleX" / "bindings" / "build")
+        if user:
+            candidates.append(repo_root / "softgym" / "PyFleX" / "bindings" / f"build_{user}")
+        candidates.append(repo_root / "PyFleX" / "bindings" / "build")
+        if user:
+            candidates.append(repo_root / "PyFleX" / "bindings" / f"build_{user}")
+
+    # Insert in reverse so first candidate becomes highest priority on sys.path.
+    for p in reversed(candidates):
+        if p.is_dir() and any(p.glob("pyflex*.so")):
+            p_str = str(p.resolve())
+            if p_str in sys.path:
+                try:
+                    sys.path.remove(p_str)
+                except ValueError:
+                    pass
+            sys.path.insert(0, p_str)
+
+    # Also normalize LD_LIBRARY_PATH ordering to avoid mixing root/PyFleX libs
+    # with softgym/PyFleX pyflex binary at runtime.
+    softgym_sdl = repo_root / "softgym" / "PyFleX" / "external" / "SDL2-2.0.4" / "lib" / "x64"
+    preferred_lib_dirs = []
+    if softgym_sdl.is_dir():
+        preferred_lib_dirs.append(str(softgym_sdl.resolve()))
+    for p in candidates:
+        if p.is_dir():
+            preferred_lib_dirs.append(str(p.resolve()))
+    preferred_lib_dirs.append("/usr/lib/x86_64-linux-gnu")
+
+    root_pyflex = repo_root / "PyFleX"
+    prune_prefixes = [
+        str((root_pyflex / "bindings" / f"build_{user}").resolve()) if user else "",
+        str((root_pyflex / "bindings" / "build").resolve()),
+        str((root_pyflex / "external" / "SDL2-2.0.4" / "lib" / "x64").resolve()),
+    ]
+    prune_prefixes = [p for p in prune_prefixes if p]
+
+    current = [p for p in os.environ.get("LD_LIBRARY_PATH", "").split(":") if p]
+    normalized = []
+    seen = set()
+    for p in preferred_lib_dirs + current:
+        p = str(Path(p).resolve()) if os.path.isabs(p) else p
+        if not p or p in seen:
+            continue
+        if any(p == pref or p.startswith(pref + "/") for pref in prune_prefixes):
+            continue
+        seen.add(p)
+        normalized.append(p)
+    if normalized:
+        os.environ["LD_LIBRARY_PATH"] = ":".join(normalized)
+
+
+def _import_pyflex():
+    _prepend_preferred_pyflex_paths()
+    try:
+        return importlib.import_module("pyflex")
+    except ModuleNotFoundError:
+        # Fallback: discover local PyFleX build outputs and inject them at runtime.
+        repo_root = Path(__file__).resolve().parents[5]
+        user = os.environ.get("USER", "")
+        # IMPORTANT: deformable_env granular scenes assume softgym/PyFleX scene indices.
+        # Prefer softgym build first; loading root/PyFleX can crash at set_scene.
+        candidate_dirs = [
+            repo_root / "softgym" / "PyFleX" / "bindings",
+            repo_root / "PyFleX" / "bindings",
+        ]
+        search_patterns = ["build*", "cmake-build*"]
+        prefer_user_build = str(os.environ.get("PYFLEX_PREFER_USER_BUILD", "0")).strip().lower() in (
+            "1",
+            "true",
+            "yes",
+            "on",
+        )
+
+        searched = []
+        for base in candidate_dirs:
+            if not base.exists():
+                continue
+            ordered = []
+            if prefer_user_build:
+                if user:
+                    ordered.append(base / f"build_{user}")
+                ordered.append(base / "build")
+            else:
+                ordered.append(base / "build")
+                if user:
+                    ordered.append(base / f"build_{user}")
+            for pat in search_patterns:
+                ordered.extend(Path(p) for p in glob.glob(str(base / pat)))
+            seen = set()
+            for p in ordered:
+                if not p.is_dir():
+                    continue
+                p_resolved = str(p.resolve())
+                if p_resolved in seen:
+                    continue
+                seen.add(p_resolved)
+                searched.append(str(p))
+                if any(p.glob("pyflex*.so")):
+                    p_str = str(p)
+                    if p_str not in sys.path:
+                        sys.path.insert(0, p_str)
+                    os.environ["LD_LIBRARY_PATH"] = (
+                        f"{p_str}:{os.environ.get('LD_LIBRARY_PATH', '')}"
+                    ).rstrip(":")
+
+        try:
+            return importlib.import_module("pyflex")
+        except ModuleNotFoundError as exc:
+            raise ModuleNotFoundError(
+                "pyflex import failed after local search. "
+                f"python={sys.version.split()[0]} searched={searched}"
+            ) from exc
+
+
+pyflex = _import_pyflex()
+
+# Keep runtime C++ asset lookup consistent with the imported pyflex binary.
+# This prevents crashes when shell PYFLEXROOT points to another tree.
+try:
+    _pyflex_file = getattr(pyflex, "__file__", "")
+    if _pyflex_file:
+        _pyflex_root = str(Path(_pyflex_file).resolve().parents[2])
+        os.environ["PYFLEXROOT"] = _pyflex_root
+except Exception:
+    pass
+
 import gym
 from gym import spaces
 import math
@@ -21,6 +175,7 @@ from ..utils import fps_with_idx, quatFromAxisAngle, find_min_distance, rand_flo
 
 BASE_DIR = os.path.abspath(os.path.join(__file__, "../../../../../../"))
 
+# 색상
 TABLE_COLOR_MAP = {
     "default": np.ones(3, dtype=np.float32) * (160.0 / 255.0),
     "brown": np.array([0.6, 0.4, 0.2], dtype=np.float32),
@@ -28,7 +183,26 @@ TABLE_COLOR_MAP = {
 }
 DEFAULT_TABLE_COLOR_NAME = "default"
 
+
+def _env_bool(name, default):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return str(value).strip().lower() in ("1", "true", "yes", "on")
+
+
+def _env_opt_bool(name):
+    value = os.environ.get(name)
+    if value is None:
+        return None
+    return str(value).strip().lower() in ("1", "true", "yes", "on")
+
+
 class FlexEnv(gym.Env):
+    # Runtime flag for process-local PyFleX lifecycle.
+    # Needed because some bindings do not expose pyflex.is_initialized().
+    _pyflex_runtime_initialized = False
+
     def __init__(self, config=None) -> None:
         super().__init__()
 
@@ -64,6 +238,17 @@ class FlexEnv(gym.Env):
         self.screenHeight = self.dataset_config["screenHeight"]
         self.camera = Camera(self.screenWidth, self.screenHeight)
 
+        # Safety guard early: granular in this repo expects softgym/PyFleX binary.
+        # Failing fast here avoids native crashes during pyflex.init/set_scene.
+        if self.obj == "granular":
+            pyflex_path = getattr(pyflex, "__file__", "")
+            if "/softgym/PyFleX/" not in pyflex_path:
+                raise RuntimeError(
+                    "granular requires softgym/PyFleX pyflex binary, "
+                    f"but loaded: {pyflex_path}. "
+                    "Use: source scripts/pyflex_env.sh softgym"
+                )
+
         # Handle different PyFleX bindings: some expose set_screenWidth/Height, others set_screen_size
         if hasattr(pyflex, "set_screenWidth") and hasattr(pyflex, "set_screenHeight"):
             pyflex.set_screenWidth(self.screenWidth)
@@ -78,32 +263,85 @@ class FlexEnv(gym.Env):
             pyflex.set_light_dir(np.array([0.1, 5.0, 0.1]))
         if hasattr(pyflex, "set_light_fov"):
             pyflex.set_light_fov(70.0)
-        # Ensure previous PyFlex context is cleaned before re-initializing (important when creating multiple envs sequentially)
-        if hasattr(pyflex, "is_initialized") and pyflex.is_initialized():
-            try:
-                pyflex.clean()
-            except Exception:
-                pass
-
         # Initialize PyFleX (new version requires 4 args: headless, render, width, height)
+        # By default, honor YAML config values (conf/env/*.yaml).
         headless = bool(self.dataset_config["headless"])
+        render = bool(self.dataset_config.get("render", not headless))
+        # Keep YAML as the source of truth by default.
+        # If you intentionally need env-based override for debugging, set:
+        #   FLEX_ALLOW_RUNTIME_RENDER_OVERRIDE=1
+        allow_runtime_override = _env_bool("FLEX_ALLOW_RUNTIME_RENDER_OVERRIDE", False)
+        if allow_runtime_override:
+            force_granular_safe = _env_bool("FLEX_FORCE_GRANULAR_SAFE", False)
+            if self.obj == "granular" and force_granular_safe:
+                headless = True
+                render = False
+            headless_override = _env_opt_bool("FLEX_HEADLESS")
+            render_override = _env_opt_bool("FLEX_RENDER")
+            if headless_override is not None:
+                headless = headless_override
+            if render_override is not None:
+                render = render_override
+        else:
+            if any(
+                os.environ.get(k) is not None
+                for k in ("FLEX_FORCE_GRANULAR_SAFE", "FLEX_HEADLESS", "FLEX_RENDER")
+            ):
+                print("[FlexEnv] Ignoring FLEX_* render overrides; using YAML headless/render.")
+
+        # Optional safety valve: skip clean when runtime crashes at teardown/cleanup.
+        # Important nuance: when render=True, skipping clean across tasks can leave stale GL resources.
+        self._skip_pyflex_clean = _env_bool("FLEX_SKIP_PYFLEX_CLEAN", False)
+
+        # Ensure previous PyFlex context is cleaned before re-initializing.
+        # Even if FLEX_SKIP_PYFLEX_CLEAN=1, force pre-init clean for render=True to avoid GL assert.
+        pyflex_initialized = False
+        if hasattr(pyflex, "is_initialized"):
+            try:
+                pyflex_initialized = bool(pyflex.is_initialized())
+            except Exception:
+                pyflex_initialized = False
+        if not pyflex_initialized:
+            pyflex_initialized = bool(getattr(FlexEnv, "_pyflex_runtime_initialized", False))
+
+        if pyflex_initialized:
+            should_force_clean_for_render = bool(render)
+            if self._skip_pyflex_clean and not should_force_clean_for_render:
+                print("[FlexEnv] FLEX_SKIP_PYFLEX_CLEAN=1 -> skip pre-init pyflex.clean()")
+            else:
+                if self._skip_pyflex_clean and should_force_clean_for_render:
+                    print(
+                        "[FlexEnv] render=True -> forcing pre-init pyflex.clean() "
+                        "despite FLEX_SKIP_PYFLEX_CLEAN=1"
+                    )
+                try:
+                    pyflex.clean()
+                    FlexEnv._pyflex_runtime_initialized = False
+                except Exception:
+                    pass
+
         # Ensure EGL is used in headless mode
         if headless:
             os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
             # Optionally select device 0; harmless if ignored
             os.environ.setdefault("EGL_DEVICE_ID", "0")
-        # Enable EGL offscreen rendering even in headless mode
-        # Many clusters support EGL; set render=True to request offscreen context
-        render = True
+
+        print(
+            f"[FlexEnv] obj={self.obj} pyflex={getattr(pyflex, '__file__', 'unknown')} "
+            f"headless={headless} render={render}"
+        )
         try:
             pyflex.init(headless, render, int(self.screenWidth), int(self.screenHeight))
+            FlexEnv._pyflex_runtime_initialized = True
         except TypeError:
             # fallback to old signature
             try:
                 pyflex.init(headless)
+                FlexEnv._pyflex_runtime_initialized = True
             except TypeError:
                 # another fallback
                 pyflex.init()
+                FlexEnv._pyflex_runtime_initialized = True
         
         # Critical: Allow PyFlex to fully initialize before setting scene
         # This is especially important for newer GPU architectures
@@ -884,7 +1122,25 @@ class FlexEnv(gym.Env):
             return np.zeros((self.screenHeight, self.screenWidth, 5), dtype=np.float32)
 
     def close(self):
-        pyflex.clean()
+        # Make close idempotent: repeated pyflex.clean() can crash native runtime.
+        if getattr(self, "_pyflex_cleaned", False):
+            return
+        if getattr(self, "_skip_pyflex_clean", False):
+            self._pyflex_cleaned = True
+            print("[FlexEnv] FLEX_SKIP_PYFLEX_CLEAN=1 -> skip pyflex.clean() in close()")
+            return
+        try:
+            if hasattr(pyflex, "is_initialized"):
+                if pyflex.is_initialized():
+                    pyflex.clean()
+                    FlexEnv._pyflex_runtime_initialized = False
+            else:
+                pyflex.clean()
+                FlexEnv._pyflex_runtime_initialized = False
+        except Exception:
+            pass
+        finally:
+            self._pyflex_cleaned = True
 
     def sample_action(self, init=False, boundary_points=None, boundary=None):
         if self.obj in ["rope", "granular"]:

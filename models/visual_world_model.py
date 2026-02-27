@@ -24,6 +24,8 @@ class VWorldModel(nn.Module):
         train_encoder=True,
         train_predictor=False,
         train_decoder=True,
+        use_lora_wrapper=True,
+        lora_rank=8,
     ):
         super().__init__()
         self.num_hist = num_hist
@@ -32,8 +34,16 @@ class VWorldModel(nn.Module):
         self.proprio_encoder = proprio_encoder
         self.action_encoder = action_encoder
         self.decoder = decoder  # decoder could be None
-        # self.predictor = predictor  # predictor could be None
-        self.predictor = LoRA_ViT_spread(vit_model=predictor, r=8)
+        if predictor is not None and hasattr(predictor, "lora_vit"):
+            # If checkpoint predictor is already wrapped, unwrap to raw ViT first.
+            predictor = predictor.lora_vit
+        if predictor is not None and use_lora_wrapper:
+            self.predictor = LoRA_ViT_spread(vit_model=predictor, r=lora_rank)
+        else:
+            self.predictor = predictor
+        print(
+            f"Predictor mode: {'LoRA wrapper' if use_lora_wrapper else 'Plain predictor'}"
+        )
         self.train_encoder = train_encoder
         self.train_predictor = train_predictor
         self.train_decoder = train_decoder

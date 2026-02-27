@@ -130,6 +130,7 @@ class MPCPlanner(BasePlanner):
                 self.action_len,
                 filename=f"{self.logging_prefix}_plan{self.iter}",
                 save_video=True,
+                learning_enabled=True,
             )
             
             # 🔧 CD 체크 전에 final loss 저장 (iter == max_iter - 1일 때, CD reverted 여부와 관계없이)
@@ -328,6 +329,7 @@ class MPCPlanner(BasePlanner):
             self.action_len,
             filename=final_filename,
             save_video=True,
+            learning_enabled=False,
         )
         print(f"[MPC] Final output CD: {final_logs.get('mean_chamfer_distance', final_logs.get('chamfer_distance', 'N/A'))}")
         
@@ -386,4 +388,3 @@ class MPCPlanner(BasePlanner):
         print("="*80 + "\n")
 
         return planned_actions, self.action_len
-

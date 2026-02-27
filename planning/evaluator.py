@@ -131,6 +131,7 @@ class PlanEvaluator:  # evaluator for planning
         action_len=None,
         filename="output",
         save_video=False,
+        save_image=False,
         learning_enabled=True,
     ):
         """
@@ -203,19 +204,20 @@ class PlanEvaluator:  # evaluator for planning
         )
         # # ======================================================= #
         # LoRA 학습이 활성화된 경우, 학습 책임을 OnlineLora 객체에 위임합니다.
-        if (
-            learning_enabled
-            and self.is_lora_enabled
-            and self.workspace.online_learner is not None
-        ):
-            self.workspace.online_learner.update(trans_obs_0, actions, e_obses)
+        learner = (
+            getattr(self.workspace, "online_learner", None)
+            if self.workspace is not None
+            else None
+        )
+        if learning_enabled and learner is not None:
+            learner.update(trans_obs_0, actions, e_obses)
             # online_learner에서 계산한 loss를 logs에 추가하기 위해 임시로 저장
-            if hasattr(self.workspace.online_learner, 'last_visual_loss'):
-                self._computed_visual_loss = self.workspace.online_learner.last_visual_loss
-            if hasattr(self.workspace.online_learner, 'last_proprio_loss'):
-                self._computed_proprio_loss = self.workspace.online_learner.last_proprio_loss
-            if hasattr(self.workspace.online_learner, 'last_loss'):
-                self._computed_total_loss = self.workspace.online_learner.last_loss
+            if hasattr(learner, 'last_visual_loss'):
+                self._computed_visual_loss = learner.last_visual_loss
+            if hasattr(learner, 'last_proprio_loss'):
+                self._computed_proprio_loss = learner.last_proprio_loss
+            if hasattr(learner, 'last_loss'):
+                self._computed_total_loss = learner.last_loss
         else:
             # LoRA가 비활성화되어 있어도 loss를 계산하고 출력 (로그 확인용)
             if self.workspace is not None:
@@ -392,7 +394,7 @@ class PlanEvaluator:  # evaluator for planning
                 delattr(self, '_computed_total_loss')
 
         # plot/save rollouts
-        if save_video:
+        if save_video or save_image:
             if self.wm.decoder is not None:
                 i_visuals = self.wm.decode_obs(i_z_obses)[0]["visual"]
                 i_visuals = self._mask_traj(
@@ -406,7 +408,7 @@ class PlanEvaluator:  # evaluator for planning
                     e_visuals=e_visuals_t,
                     i_visuals=i_visuals,
                     successes=successes,
-                    save_video=True,
+                    save_video=save_video,
                     filename=filename,
                 )
             else:
@@ -414,7 +416,7 @@ class PlanEvaluator:  # evaluator for planning
                 self._plot_rollout_env_only(
                     e_visuals=e_visuals,
                     successes=successes,
-                    save_video=True,
+                    save_video=save_video,
                     filename=filename,
                 )
 

@@ -160,7 +160,10 @@ class CEMPlanner(BasePlanner):
             )
             if self.evaluator is not None and i % self.eval_every == 0:
                 logs, successes, _, _ = self.evaluator.eval_actions(
-                    mu, filename=f"{self.logging_prefix}_output_{i+1}"
+                    mu,
+                    filename=f"{self.logging_prefix}_output_{i+1}",
+                    save_image=True,
+                    learning_enabled=False,
                 )
                 logs = {f"{self.logging_prefix}/{k}": v for k, v in logs.items()}
                 logs.update({"step": i + 1})
